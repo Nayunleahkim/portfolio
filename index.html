@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --bg:#0e0f11;--bg2:#16181c;--bg3:#1e2128;--bg4:#252930;
+  --border:#2c3038;--border2:#383e48;
+  --accent:#5de4c7;--accent2:#f9826c;--accent3:#c9a96e;
+  --text:#e8eaf0;--text2:#8b919e;--text3:#555c68;
+  --card:#16181c;--nav:rgba(14,15,17,0.92);
+  --r:16px;--r-sm:10px;--sh:0 8px 32px rgba(0,0,0,.45);--sh-sm:0 2px 12px rgba(0,0,0,.3);
+  --dw:280px;
+}
+[data-theme="light"]{
+  --bg:#f0f2f5;--bg2:#fff;--bg3:#eaecf0;--bg4:#e0e3e8;
+  --border:#d4d8df;--border2:#bcc0c8;
+  --accent:#0ea88a;--accent2:#e05a44;--accent3:#8b6914;
+  --text:#0e0f11;--text2:#4a5060;--text3:#9099a8;
+  --card:#fff;--nav:rgba(240,242,245,0.92);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Pretendard',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;min-height:100dvh;transition:background .25s,color .25s;-webkit-font-smoothing:antialiased}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 4px;z-index:300}
+.topbar-left{display:flex;align-items:center;gap:4px}
+.hamburger{width:44px;height:44px;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:var(--r-sm);transition:background .15s}
+.hamburger:hover{background:var(--bg3)}
+.ham-line{width:20px;height:2px;background:var(--text2);border-radius:2px;transition:all .25s cubic-bezier(.4,0,.2,1);transform-origin:center}
+.drawer-open .ham-line:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.drawer-open .ham-line:nth-child(2){opacity:0;transform:scaleX(0)}
+.drawer-open .ham-line:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.topbar-title{font-family:'Pretendard',sans-serif;font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.topbar-title span{color:var(--accent)}
+.icon-btn{width:36px;height:36px;border:none;background:none;cursor:pointer;border-radius:var(--r-sm);color:var(--text2);font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.icon-btn:hover{background:var(--bg3);color:var(--text)}
+
+/* DRAWER */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:400;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(2px)}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;top:0;left:0;width:var(--dw);height:100dvh;background:var(--bg2);border-right:1px solid var(--border);z-index:500;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:64px 20px 20px;border-bottom:1px solid var(--border)}
+.d-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Pretendard',sans-serif;font-size:18px;font-weight:700;color:#0e0f11;margin-bottom:10px}
+.d-name{font-family:'Pretendard',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px}
+.d-sub{font-size:11px;color:var(--text2);font-family:'Pretendard',sans-serif}
+.drawer-nav{flex:1;overflow-y:auto;padding:10px 8px}
+.dnav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-sm);color:var(--text2);cursor:pointer;transition:all .15s;font-size:14px;border:none;background:none;width:100%;text-align:left}
+.dnav-item:hover{background:var(--bg3);color:var(--text)}
+.dnav-item.active{background:var(--bg3);color:var(--accent);font-weight:500}
+.d-icon{width:30px;height:30px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.dnav-item.active .d-icon{background:rgba(93,228,199,.12)}
+.drawer-footer{padding:10px 8px 20px;border-top:1px solid var(--border)}
+.theme-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--r-sm);background:var(--bg3)}
+.theme-row span{font-size:13px;color:var(--text2)}
+.toggle-pill{width:42px;height:24px;border-radius:99px;background:var(--bg4);border:1px solid var(--border2);cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle-pill::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--text3);transition:all .2s}
+[data-theme="light"] .toggle-pill{background:var(--accent);border-color:var(--accent)}
+[data-theme="light"] .toggle-pill::after{left:19px;background:#fff}
+
+/* APP */
+.app{padding-top:56px;padding-bottom:72px;min-height:100dvh}
+
+/* PAGES */
+.page{display:none;padding:20px 16px;max-width:720px;margin:0 auto;animation:fadeUp .25s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+
+/* HOME HERO */
+.home-hero{background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);border:1px solid var(--border);border-radius:var(--r);padding:22px 18px;margin-bottom:20px;position:relative;overflow:hidden}
+.home-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(93,228,199,.08) 0%,transparent 70%);pointer-events:none}
+.hero-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.hero-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Pretendard',sans-serif;font-size:18px;font-weight:700;color:#0e0f11;flex-shrink:0}
+.hero-nm{font-family:'Pretendard',sans-serif;font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.03em}
+.hero-loc{font-size:12px;color:var(--text2);margin-top:2px}
+.hero-bio{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg4);border:1px solid var(--border2);color:var(--text2);font-family:'Pretendard',sans-serif;font-size:11px;border-radius:99px;padding:3px 10px;font-weight:500;letter-spacing:-.01em}
+.chip.a{background:rgba(93,228,199,.1);border-color:rgba(93,228,199,.25);color:var(--accent)}
+
+/* HOME SECTION LABELS */
+.home-sec-hd{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.home-sec-hd h3{font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.see-all{font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;font-family:'Pretendard',sans-serif;padding:4px 0}
+.see-all:hover{opacity:.7}
+
+/* HOME PROJECTS SCROLL */
+.hproj-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.hproj-scroll::-webkit-scrollbar{display:none}
+.hproj-card{flex-shrink:0;width:150px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s}
+.hproj-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hproj-thumb{height:84px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:30px}
+.hproj-body{padding:9px}
+.hproj-cat{font-family:'Pretendard',sans-serif;font-size:9px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.hproj-title{font-size:12px;font-weight:500;color:var(--text);line-height:1.3}
+
+/* HOME LIST ITEMS */
+.h-essay-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .15s}
+.h-essay-item:last-child{border-bottom:none}
+.h-essay-item:hover{opacity:.7}
+.h-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);flex-shrink:0}
+.h-essay-t{font-size:13px;color:var(--text);flex:1}
+.h-essay-d{font-family:'Pretendard',sans-serif;font-size:10px;color:var(--text3);flex-shrink:0}
+
+.h-vid-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .15s}
+.h-vid-item:last-child{border-bottom:none}
+.h-vid-item:hover{opacity:.7}
+.h-vid-thumb{width:68px;height:40px;border-radius:6px;background:var(--bg3);overflow:hidden;position:relative;flex-shrink:0}
+.h-vid-thumb img{width:100%;height:100%;object-fit:cover}
+.h-vid-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);font-size:11px}
+.h-vid-title{font-size:13px;color:var(--text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.h-blog-item{padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .15s}
+.h-blog-item:last-child{border-bottom:none}
+.h-blog-item:hover{opacity:.7}
+.h-blog-d{font-family:'Pretendard',sans-serif;font-size:10px;color:var(--text3);margin-bottom:2px}
+.h-blog-t{font-size:14px;color:var(--text);font-weight:500}
+.h-blog-p{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* CV */
+.cv-hero-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.cv-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.cv-av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Pretendard',sans-serif;font-size:20px;font-weight:700;color:#0e0f11;flex-shrink:0}
+.cv-nm{font-family:'Pretendard',sans-serif;font-size:21px;font-weight:700;color:var(--text);letter-spacing:-.03em;margin-bottom:2px}
+.cv-sch{font-size:12px;color:var(--text2)}
+.cv-bio{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:12px}
+.cv-links{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.cv-link{display:flex;align-items:center;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:5px 11px;font-family:'Pretendard',sans-serif;font-size:11px;color:var(--text2);text-decoration:none;transition:all .15s}
+.cv-link:hover{border-color:var(--accent);color:var(--accent)}
+
+.sg{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.sg-hd{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid var(--border)}
+.sg-hd .ico{font-size:15px}
+.sg-hd h3{font-size:13px;font-weight:600;color:var(--text)}
+.cv-entry{padding:11px 15px;border-bottom:1px solid var(--border)}
+.cv-entry:last-child{border-bottom:none}
+.cv-entry-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cv-et{font-size:13px;font-weight:500;color:var(--text)}
+.cv-ed{font-family:'Pretendard',sans-serif;font-size:11px;color:var(--accent);flex-shrink:0}
+.cv-es{font-size:12px;color:var(--text2);margin-top:2px}
+.skill-row{display:flex;align-items:center;gap:12px;padding:8px 15px}
+.skill-nm{font-size:12px;color:var(--text2);width:110px;flex-shrink:0}
+.skill-bar{flex:1;height:4px;background:var(--bg4);border-radius:99px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.proj-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--sh-sm)}
+.proj-thumb{height:90px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:32px}
+.proj-body{padding:11px}
+.proj-cat{font-family:'Pretendard',sans-serif;font-size:9px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.proj-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:5px}
+.proj-desc{font-size:11px;color:var(--text2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.proj-add{background:transparent;border:2px dashed var(--border);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:180px;color:var(--text3);font-size:13px;transition:all .15s}
+.proj-add:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ESSAYS */
+.essay-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:9px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;transition:border-color .15s}
+.essay-item:hover{border-color:var(--accent)}
+.essay-num{font-family:'Pretendard',sans-serif;font-size:22px;font-weight:300;color:var(--border2);line-height:1;flex-shrink:0;min-width:32px;text-align:right}
+.essay-cnt{flex:1;min-width:0}
+.essay-meta{font-family:'Pretendard',sans-serif;font-size:10px;color:var(--text3);margin-bottom:3px}
+.essay-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px}
+.essay-excerpt{font-size:12px;color:var(--text2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.essay-arr{color:var(--text3);font-size:15px;align-self:center;flex-shrink:0}
+
+/* VIDEOS */
+.vid-list{display:flex;flex-direction:column;gap:9px}
+.vid-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;transition:border-color .15s}
+.vid-card:hover{border-color:var(--accent)}
+.vid-thumb{width:88px;height:52px;border-radius:8px;background:var(--bg3);overflow:hidden;position:relative;flex-shrink:0}
+.vid-thumb img{width:100%;height:100%;object-fit:cover}
+.vid-play-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+.vid-play-btn{width:26px;height:26px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#111}
+.vid-info{flex:1;min-width:0}
+.vid-title{font-size:14px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:3px}
+.vid-desc{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vid-add-btn{background:var(--bg3);border:2px dashed var(--border2);border-radius:var(--r);padding:22px;text-align:center;cursor:pointer;color:var(--text3);font-size:14px;transition:all .15s}
+.vid-add-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* BLOG */
+.write-btn{display:flex;align-items:center;gap:8px;background:var(--accent);color:#0e0f11;border:none;border-radius:var(--r-sm);padding:10px 18px;font-family:'Pretendard',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s;margin-bottom:14px}
+.write-btn:hover{opacity:.85}
+.cat-scroll{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;padding-bottom:2px}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:5px 13px;font-size:12px;color:var(--text2);cursor:pointer;transition:all .15s;white-space:nowrap}
+.cat-pill.active{background:rgba(93,228,199,.12);border-color:var(--accent);color:var(--accent)}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:9px;cursor:pointer;transition:border-color .15s}
+.blog-card:hover{border-color:var(--accent)}
+.blog-meta{font-family:'Pretendard',sans-serif;font-size:10px;color:var(--text3);margin-bottom:4px}
+.blog-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px;letter-spacing:-.01em}
+.blog-preview{font-size:12px;color:var(--text2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* READER */
+.reader{display:none}
+.reader.open{display:block}
+.list-view.hidden{display:none}
+.back-btn{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:14px;cursor:pointer;background:none;border:none;padding:0;margin-bottom:18px;transition:gap .15s}
+.back-btn:hover{gap:10px}
+.reader-title{font-family:'Pretendard',sans-serif;font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.03em;line-height:1.3;margin-bottom:8px}
+.reader-meta{font-family:'Pretendard',sans-serif;font-size:11px;color:var(--text3);margin-bottom:18px;display:flex;gap:14px}
+.reader-div{height:1px;background:var(--border);margin-bottom:18px}
+.reader-body{font-size:15px;line-height:1.8;color:var(--text2);white-space:pre-wrap}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:600;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r) var(--r) 0 0;width:100%;max-width:600px;max-height:92dvh;display:flex;flex-direction:column;animation:slideUp .22s cubic-bezier(.4,0,.2,1)}
+@keyframes slideUp{from{transform:translateY(100%);opacity:.5}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:99px;margin:10px auto 0;flex-shrink:0}
+.modal-hdr{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.modal-hdr h3{font-size:16px;font-weight:600;color:var(--text)}
+.modal-close{width:30px;height:30px;border:none;background:var(--bg3);border-radius:99px;cursor:pointer;color:var(--text2);font-size:13px;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:16px;overflow-y:auto;flex:1}
+.modal-ftr{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;flex-shrink:0}
+.ff{margin-bottom:13px}
+.fl{display:block;font-family:'Pretendard',sans-serif;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.fi,.fs{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;color:var(--text);font-family:'Pretendard',sans-serif;font-size:14px;outline:none;transition:border-color .15s;-webkit-appearance:none}
+.fi:focus,.fs:focus{border-color:var(--accent)}
+.ft{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;color:var(--text);font-family:'Pretendard',sans-serif;font-size:14px;line-height:1.65;outline:none;resize:vertical;min-height:150px;transition:border-color .15s}
+.ft:focus{border-color:var(--accent)}
+.toolbar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.tb{background:var(--bg4);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-size:12px;padding:4px 9px;cursor:pointer;font-family:'Pretendard',sans-serif;transition:all .12s}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.btn-p{background:var(--accent);color:#0e0f11;border:none;border-radius:var(--r-sm);padding:9px 20px;font-family:'Pretendard',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn-p:hover{opacity:.85}
+.btn-s{background:none;color:var(--text2);border:1px solid var(--border);border-radius:var(--r-sm);padding:9px 18px;font-family:'Pretendard',sans-serif;font-size:14px;cursor:pointer;transition:border-color .15s}
+.btn-s:hover{border-color:var(--text2)}
+
+/* BOTTOM NAV */
+.bot-nav{position:fixed;bottom:0;left:0;right:0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--nav);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-around;z-index:200;padding-top:6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer;border:none;background:none;color:var(--text3);transition:color .15s;min-width:48px}
+.tab.active{color:var(--accent)}
+.tab-ico{font-size:19px;line-height:1}
+.tab-lbl{font-family:'Pretendard',sans-serif;font-size:9px;letter-spacing:.03em}
+
+/* EMPTY */
+.empty{text-align:center;padding:36px 20px;color:var(--text3)}
+.empty-ico{font-size:32px;margin-bottom:8px}
+.empty p{font-size:13px}
+
+/* UTILS */
+.page-actions{display:flex;justify-content:flex-end;margin-bottom:14px}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="hamburger" id="ham-btn" onclick="toggleDrawer()">
+      <span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span>
+    </button>
+    <div class="topbar-title" id="topbar-title">Port<span>folio</span></div>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">◑</button>
+</header>
+
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<nav class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="d-avatar" id="d-av">me</div>
+    <div class="d-name" id="d-nm">Your Name</div>
+    <div class="d-sub" id="d-sub">New Zealand · Student</div>
+  </div>
+  <div class="drawer-nav">
+    <button class="dnav-item active" id="dn-home" onclick="showPage('home')"><span class="d-icon">⌂</span>Home</button>
+    <button class="dnav-item" id="dn-cv" onclick="showPage('cv')"><span class="d-icon">◈</span>Profile & CV</button>
+    <button class="dnav-item" id="dn-projects" onclick="showPage('projects')"><span class="d-icon">⬡</span>Projects</button>
+    <button class="dnav-item" id="dn-essays" onclick="showPage('essays')"><span class="d-icon">◻</span>Essays</button>
+    <button class="dnav-item" id="dn-videos" onclick="showPage('videos')"><span class="d-icon">▷</span>Videos</button>
+    <button class="dnav-item" id="dn-blog" onclick="showPage('blog')"><span class="d-icon">✎</span>Journal</button>
+  </div>
+  <div class="drawer-footer">
+    <div class="theme-row">
+      <span id="theme-lbl">Dark mode</span>
+      <div class="toggle-pill" onclick="toggleTheme()"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="app">
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-top">
+        <div class="hero-av" id="h-av">me</div>
+        <div>
+          <div class="hero-nm" id="h-nm">Your Name</div>
+          <div class="hero-loc">📍 <span id="h-loc">Auckland, New Zealand</span></div>
+        </div>
+      </div>
+      <div class="hero-bio" id="h-bio">Add a short bio about yourself — your interests, goals, and what makes you unique.</div>
+      <div class="chips" id="h-tags"><span class="chip a">#interest1</span><span class="chip">#interest2</span></div>
+    </div>
+
+    <div class="home-sec-hd"><h3>Projects</h3><button class="see-all" onclick="showPage('projects')">See all →</button></div>
+    <div class="hproj-scroll" id="h-proj"><div style="padding:8px 0;color:var(--text3);font-size:13px;">No projects yet</div></div>
+
+    <div class="home-sec-hd"><h3>Essays</h3><button class="see-all" onclick="showPage('essays')">See all →</button></div>
+    <div class="card"><div style="padding:0 14px" id="h-essays"><div class="empty" style="padding:16px 0;"><p>No essays yet</p></div></div></div>
+
+    <div class="home-sec-hd"><h3>Videos</h3><button class="see-all" onclick="showPage('videos')">See all →</button></div>
+    <div class="card"><div style="padding:0 14px" id="h-videos"><div class="empty" style="padding:16px 0;"><p>No videos yet</p></div></div></div>
+
+    <div class="home-sec-hd"><h3>Journal</h3><button class="see-all" onclick="showPage('blog')">See all →</button></div>
+    <div class="card" style="margin-bottom:8px;"><div style="padding:0 14px" id="h-blog"><div class="empty" style="padding:16px 0;"><p>No entries yet</p></div></div></div>
+  </div>
+
+  <!-- CV -->
+  <div class="page" id="page-cv">
+    <div class="cv-hero-card">
+      <div class="cv-top">
+        <div class="cv-av" id="cv-av">me</div>
+        <div>
+          <div class="cv-nm" id="cv-nm">Your Name</div>
+          <div class="cv-sch" id="cv-sch">School · Year · NZ</div>
+        </div>
+      </div>
+      <div class="cv-bio" id="cv-bio">Your bio goes here.</div>
+      <div class="cv-links" id="cv-links">
+        <a class="cv-link" id="cv-email-a" href="#">✉ email</a>
+        <a class="cv-link" id="cv-ig-a" href="#" target="_blank">📷 instagram</a>
+        <a class="cv-link" id="cv-gh-a" href="#" target="_blank">⌨ github</a>
+      </div>
+      <div class="chips" id="cv-tags"><span class="chip a">#interest</span></div>
+    </div>
+    <div style="text-align:right;margin-bottom:12px;">
+      <button class="btn-p" onclick="openCVModal()" style="font-size:13px;padding:8px 14px;">Edit Profile</button>
+    </div>
+    <div class="sg"><div class="sg-hd"><span class="ico">◎</span><h3>Education</h3></div>
+      <div id="cv-edu"><div class="cv-entry"><div class="cv-entry-row"><span class="cv-et">School Name</span><span class="cv-ed">2023–now</span></div><div class="cv-es">Year 11–13 · Auckland, NZ</div></div></div>
+    </div>
+    <div class="sg"><div class="sg-hd"><span class="ico">✦</span><h3>Awards & Achievements</h3></div>
+      <div id="cv-awards"><div class="cv-entry"><div class="cv-entry-row"><span class="cv-et">Award Name</span><span class="cv-ed">2024</span></div><div class="cv-es">Organising body</div></div></div>
+    </div>
+    <div class="sg"><div class="sg-hd"><span class="ico">◉</span><h3>Activities & Experiences</h3></div>
+      <div id="cv-acts"><div class="cv-entry"><div class="cv-entry-row"><span class="cv-et">Club / Activity</span><span class="cv-ed">2023–now</span></div><div class="cv-es">Role or description</div></div></div>
+    </div>
+    <div class="sg"><div class="sg-hd"><span class="ico">◈</span><h3>Skills</h3></div>
+      <div class="skill-row"><span class="skill-nm">Mathematics</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-row"><span class="skill-nm">English</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-row"><span class="skill-nm">Writing</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-row"><span class="skill-nm">Research</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-row"><span class="skill-nm">Public Speaking</span><div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="page" id="page-projects">
+    <div class="page-actions"><button class="btn-p" onclick="openProjModal()" style="font-size:13px;padding:8px 14px;">+ Add Project</button></div>
+    <div class="proj-grid" id="proj-grid">
+      <div class="proj-add" onclick="openProjModal()"><span style="font-size:24px;">+</span><span>Add your first project</span></div>
+    </div>
+  </div>
+
+  <!-- ESSAYS -->
+  <div class="page" id="page-essays">
+    <div class="list-view" id="essays-lv">
+      <div class="page-actions"><button class="btn-p" onclick="openEssayModal()" style="font-size:13px;padding:8px 14px;">+ Add Essay</button></div>
+      <div id="essays-list"><div class="empty"><div class="empty-ico">◻</div><p>No essays yet.</p></div></div>
+    </div>
+    <div class="reader" id="essay-reader">
+      <button class="back-btn" onclick="closeReader('essays')">← Back</button>
+      <div id="essay-rbody"></div>
+    </div>
+  </div>
+
+  <!-- VIDEOS -->
+  <div class="page" id="page-videos">
+    <div class="page-actions"><button class="btn-p" onclick="openVideoModal()" style="font-size:13px;padding:8px 14px;">+ Add Video</button></div>
+    <div class="vid-list" id="vid-list">
+      <div class="vid-add-btn" onclick="openVideoModal()">▷ &nbsp; Paste a YouTube link to get started</div>
+    </div>
+  </div>
+
+  <!-- BLOG -->
+  <div class="page" id="page-blog">
+    <div class="list-view" id="blog-lv">
+      <button class="write-btn" onclick="openWriteModal()">✎ &nbsp; New Entry</button>
+      <div class="cat-scroll" id="cat-scroll">
+        <div class="cat-pill active" onclick="filterBlog('all',this)">All</div>
+        <div class="cat-pill" onclick="filterBlog('study',this)">📚 Study</div>
+        <div class="cat-pill" onclick="filterBlog('think',this)">💭 Thoughts</div>
+        <div class="cat-pill" onclick="filterBlog('review',this)">📖 Reading</div>
+        <div class="cat-pill" onclick="filterBlog('daily',this)">🗒 Daily</div>
+      </div>
+      <div id="blog-list"><div class="empty"><div class="empty-ico">✎</div><p>No entries yet.</p></div></div>
+    </div>
+    <div class="reader" id="blog-reader">
+      <button class="back-btn" onclick="closeReader('blog')">← Back</button>
+      <div id="blog-rbody"></div>
+    </div>
+  </div>
+
+</div>
+
+<nav class="bot-nav">
+  <button class="tab active" id="tab-home" onclick="showPage('home')"><span class="tab-ico">⌂</span><span class="tab-lbl">Home</span></button>
+  <button class="tab" id="tab-cv" onclick="showPage('cv')"><span class="tab-ico">◈</span><span class="tab-lbl">CV</span></button>
+  <button class="tab" id="tab-projects" onclick="showPage('projects')"><span class="tab-ico">⬡</span><span class="tab-lbl">Work</span></button>
+  <button class="tab" id="tab-essays" onclick="showPage('essays')"><span class="tab-ico">◻</span><span class="tab-lbl">Essays</span></button>
+  <button class="tab" id="tab-videos" onclick="showPage('videos')"><span class="tab-ico">▷</span><span class="tab-lbl">Videos</span></button>
+  <button class="tab" id="tab-blog" onclick="showPage('blog')"><span class="tab-ico">✎</span><span class="tab-lbl">Journal</span></button>
+</nav>
+
+<!-- CV MODAL -->
+<div class="modal-overlay" id="cv-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hdr"><h3>Edit Profile</h3><button class="modal-close" onclick="closeModal('cv-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="ff"><label class="fl">Full Name</label><input class="fi" id="e-nm" placeholder="Your Name"></div>
+      <div class="ff"><label class="fl">School · Year · Country</label><input class="fi" id="e-sch" placeholder="Auckland High · Year 12 · NZ"></div>
+      <div class="ff"><label class="fl">Location</label><input class="fi" id="e-loc" placeholder="Auckland, New Zealand"></div>
+      <div class="ff"><label class="fl">Bio</label><textarea class="ft" id="e-bio" rows="3" placeholder="A short intro..."></textarea></div>
+      <div class="ff"><label class="fl">Interests (comma-separated)</label><input class="fi" id="e-tags" placeholder="Science, Writing, Music"></div>
+      <div class="ff"><label class="fl">Email</label><input class="fi" id="e-email" type="email" placeholder="you@email.com"></div>
+      <div class="ff"><label class="fl">Instagram (@handle)</label><input class="fi" id="e-ig" placeholder="@yourhandle"></div>
+      <div class="ff"><label class="fl">GitHub username</label><input class="fi" id="e-gh" placeholder="your-github"></div>
+    </div>
+    <div class="modal-ftr"><button class="btn-s" onclick="closeModal('cv-modal')">Cancel</button><button class="btn-p" onclick="saveCV()">Save</button></div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="proj-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hdr"><h3>Add Project</h3><button class="modal-close" onclick="closeModal('proj-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="ff"><label class="fl">Title</label><input class="fi" id="p-t" placeholder="Project title"></div>
+      <div class="ff"><label class="fl">Category</label>
+        <select class="fs" id="p-cat"><option>Science</option><option>Social Studies</option><option>Humanities</option><option>Maths</option><option>Arts</option><option>Technology</option><option>Other</option></select>
+      </div>
+      <div class="ff"><label class="fl">Description</label><textarea class="ft" id="p-d" rows="4" placeholder="What did you do?"></textarea></div>
+      <div class="ff"><label class="fl">Tags (comma-separated)</label><input class="fi" id="p-tg" placeholder="biology, experiment"></div>
+      <div class="ff"><label class="fl">Emoji icon</label><input class="fi" id="p-em" placeholder="🔬" maxlength="4" style="width:64px;font-size:22px;"></div>
+    </div>
+    <div class="modal-ftr"><button class="btn-s" onclick="closeModal('proj-modal')">Cancel</button><button class="btn-p" onclick="saveProject()">Add</button></div>
+  </div>
+</div>
+
+<!-- ESSAY MODAL -->
+<div class="modal-overlay" id="essay-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hdr"><h3>Add Essay</h3><button class="modal-close" onclick="closeModal('essay-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="ff"><label class="fl">Title</label><input class="fi" id="es-t" placeholder="Essay title"></div>
+      <div class="ff"><label class="fl">Category</label>
+        <select class="fs" id="es-cat"><option>Academic Essay</option><option>Personal Statement</option><option>Book Review</option><option>Award Entry</option><option>Other</option></select>
+      </div>
+      <div class="ff"><label class="fl">Content</label>
+        <div class="toolbar"><button class="tb" onclick="ins('es-b','**','**')"><b>B</b></button><button class="tb" onclick="ins('es-b','_','_')"><i>I</i></button><button class="tb" onclick="ins('es-b','\n> ','')">Quote</button><button class="tb" onclick="ins('es-b','\n\n','')">¶</button></div>
+        <textarea class="ft" id="es-b" rows="10" placeholder="Paste or type your essay here..."></textarea>
+      </div>
+    </div>
+    <div class="modal-ftr"><button class="btn-s" onclick="closeModal('essay-modal')">Cancel</button><button class="btn-p" onclick="saveEssay()">Add</button></div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="vid-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hdr"><h3>Add Video</h3><button class="modal-close" onclick="closeModal('vid-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="ff"><label class="fl">YouTube URL</label><input class="fi" id="v-url" placeholder="https://youtu.be/..."></div>
+      <div class="ff"><label class="fl">Title</label><input class="fi" id="v-t" placeholder="Video title"></div>
+      <div class="ff"><label class="fl">Description (optional)</label><input class="fi" id="v-d" placeholder="Brief description"></div>
+    </div>
+    <div class="modal-ftr"><button class="btn-s" onclick="closeModal('vid-modal')">Cancel</button><button class="btn-p" onclick="saveVideo()">Add</button></div>
+  </div>
+</div>
+
+<!-- WRITE MODAL -->
+<div class="modal-overlay" id="write-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-hdr"><h3>New Entry</h3><button class="modal-close" onclick="closeModal('write-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="ff"><label class="fl">Title</label><input class="fi" id="b-t" placeholder="Entry title"></div>
+      <div class="ff"><label class="fl">Category</label>
+        <select class="fs" id="b-cat"><option value="study">📚 Study</option><option value="think">💭 Thoughts</option><option value="review">📖 Reading</option><option value="daily">🗒 Daily</option></select>
+      </div>
+      <div class="ff"><label class="fl">Content</label>
+        <div class="toolbar"><button class="tb" onclick="ins('b-b','**','**')"><b>B</b></button><button class="tb" onclick="ins('b-b','_','_')"><i>I</i></button><button class="tb" onclick="ins('b-b','\n> ','')">Quote</button><button class="tb" onclick="ins('b-b','\n- ','')">List</button></div>
+        <textarea class="ft" id="b-b" rows="10" placeholder="Write freely..."></textarea>
+      </div>
+    </div>
+    <div class="modal-ftr"><button class="btn-s" onclick="closeModal('write-modal')">Cancel</button><button class="btn-p" onclick="saveBlog()">Publish</button></div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, doc, getDoc, setDoc,
+  collection, addDoc, getDocs, deleteDoc,
+  query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ── Firebase config ──
+const firebaseConfig = {
+  apiKey: "AIzaSyCT_K5iMOvqOUd41Cu-GQramIFpE5BiZCU",
+  authDomain: "nayun-portfolio.firebaseapp.com",
+  projectId: "nayun-portfolio",
+  storageBucket: "nayun-portfolio.firebasestorage.app",
+  messagingSenderId: "639299793910",
+  appId: "1:639299793910:web:3e02667f9980a1e7d7cdd7"
+};
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+// ── Constants ──
+const PAGES  = ['home','cv','projects','essays','videos','blog'];
+const TITLES = {home:'Portfolio',cv:'Profile & CV',projects:'Projects',essays:'Essays',videos:'Videos',blog:'Journal'};
+const CE = {study:'📚',think:'💭',review:'📖',daily:'🗒'};
+const CL = {study:'Study',think:'Thoughts',review:'Reading',daily:'Daily'};
+
+// ── In-memory state ──
+let D = {
+  cv: {
+    name:'Nayun Leah Kim', school:'Auckland High School · Year 12 · NZ',
+    loc:'Auckland, New Zealand',
+    bio:'Add a short bio about yourself — your interests, goals, and what makes you unique.',
+    tags:['interest1','interest2'], email:'', ig:'', gh:''
+  },
+  projects:[], essays:[], videos:[], posts:[]
+};
+
+// ── Loading overlay ──
+function showLoading(msg='Loading...'){
+  let el=document.getElementById('fb-loading');
+  if(!el){
+    el=document.createElement('div');
+    el.id='fb-loading';
+    el.style.cssText='position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:12px;font-size:14px;color:var(--text2);';
+    el.innerHTML=`<div style="width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;"></div><span id="fb-load-msg">${msg}</span>`;
+    const style=document.createElement('style');
+    style.textContent='@keyframes spin{to{transform:rotate(360deg)}}';
+    document.head.appendChild(style);
+    document.body.appendChild(el);
+  } else {
+    document.getElementById('fb-load-msg').textContent=msg;
+    el.style.display='flex';
+  }
+}
+function hideLoading(){
+  const el=document.getElementById('fb-loading');
+  if(el) el.style.display='none';
+}
+
+// ── Toast notification ──
+function toast(msg, ok=true){
+  const t=document.createElement('div');
+  t.style.cssText=`position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:${ok?'var(--accent)':'#e05a44'};color:#0e0f11;padding:8px 18px;border-radius:99px;font-size:13px;font-weight:600;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2);animation:fadeUp .2s ease;`;
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2200);
+}
+
+// ── NAV ──
+window.showPage = function(id){
+  PAGES.forEach(p=>{
+    document.getElementById('page-'+p).classList.toggle('active',p===id);
+    const t=document.getElementById('tab-'+p);if(t)t.classList.toggle('active',p===id);
+    const d=document.getElementById('dn-'+p);if(d)d.classList.toggle('active',p===id);
+  });
+  document.getElementById('topbar-title').innerHTML=
+    id==='home'?'Port<span style="color:var(--accent)">folio</span>':TITLES[id];
+  window.scrollTo(0,0);
+  closeDrawer();
+};
+
+// ── DRAWER ──
+window.toggleDrawer = function(){
+  const open=document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('drawer-overlay').classList.toggle('open',open);
+  document.getElementById('ham-btn').classList.toggle('drawer-open',open);
+};
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.remove('open');
+  document.getElementById('ham-btn').classList.remove('drawer-open');
+}
+
+// ── THEME ──
+window.toggleTheme = function(){
+  const d=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',d?'light':'dark');
+  document.getElementById('theme-lbl').textContent=d?'Dark mode':'Light mode';
+};
+
+// ── MODALS ──
+window.openModal  = id=>document.getElementById(id).classList.add('open');
+window.closeModal = id=>document.getElementById(id).classList.remove('open');
+document.querySelectorAll('.modal-overlay').forEach(m=>
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ══════════════════════════════
+// CV — stored as single doc
+// ══════════════════════════════
+window.openCVModal = function(){
+  const c=D.cv;
+  document.getElementById('e-nm').value=c.name;
+  document.getElementById('e-sch').value=c.school;
+  document.getElementById('e-loc').value=c.loc;
+  document.getElementById('e-bio').value=c.bio;
+  document.getElementById('e-tags').value=c.tags.join(', ');
+  document.getElementById('e-email').value=c.email;
+  document.getElementById('e-ig').value=c.ig;
+  document.getElementById('e-gh').value=c.gh;
+  openModal('cv-modal');
+};
+window.saveCV = async function(){
+  D.cv.name   = document.getElementById('e-nm').value   || D.cv.name;
+  D.cv.school = document.getElementById('e-sch').value  || D.cv.school;
+  D.cv.loc    = document.getElementById('e-loc').value  || D.cv.loc;
+  D.cv.bio    = document.getElementById('e-bio').value  || D.cv.bio;
+  D.cv.tags   = document.getElementById('e-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  D.cv.email  = document.getElementById('e-email').value;
+  D.cv.ig     = document.getElementById('e-ig').value;
+  D.cv.gh     = document.getElementById('e-gh').value;
+  renderCV();
+  closeModal('cv-modal');
+  try {
+    await setDoc(doc(db,'portfolio','cv'), D.cv);
+    toast('Profile saved ✓');
+  } catch(e){ toast('Save failed — check connection','err'); }
+};
+
+function renderCV(){
+  const c=D.cv, init=c.name.slice(0,2).toUpperCase();
+  ['h-av','cv-av','d-av'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=init;});
+  const s=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  s('h-nm',c.name); s('d-nm',c.name); s('cv-nm',c.name);
+  s('cv-sch',c.school); s('h-loc',c.loc); s('h-bio',c.bio); s('cv-bio',c.bio);
+  s('d-sub',(c.school.split('·')[0]||'').trim()+' · NZ');
+  const th=c.tags.map((t,i)=>`<span class="chip${i===0?' a':''}">#${t}</span>`).join('');
+  document.getElementById('h-tags').innerHTML=th;
+  document.getElementById('cv-tags').innerHTML=th;
+  if(c.email){const el=document.getElementById('cv-email-a');el.href='mailto:'+c.email;el.textContent='✉ '+c.email;}
+  if(c.ig){const el=document.getElementById('cv-ig-a');el.href='https://instagram.com/'+c.ig.replace('@','');el.textContent='📷 '+c.ig;}
+  if(c.gh){const el=document.getElementById('cv-gh-a');el.href='https://github.com/'+c.gh;el.textContent='⌨ '+c.gh;}
+}
+
+// ══════════════════════════════
+// PROJECTS
+// ══════════════════════════════
+window.openProjModal = ()=>openModal('proj-modal');
+window.saveProject = async function(){
+  const t=document.getElementById('p-t').value;
+  if(!t)return alert('Please enter a title.');
+  const item={
+    title:t, cat:document.getElementById('p-cat').value,
+    desc:document.getElementById('p-d').value,
+    tags:document.getElementById('p-tg').value.split(',').map(x=>x.trim()).filter(Boolean),
+    emoji:document.getElementById('p-em').value||'📄',
+    createdAt:serverTimestamp()
+  };
+  closeModal('proj-modal');
+  ['p-t','p-d','p-tg','p-em'].forEach(id=>document.getElementById(id).value='');
+  try {
+    const ref=await addDoc(collection(db,'projects'),item);
+    D.projects.unshift({...item,id:ref.id});
+    renderProjects();
+    toast('Project added ✓');
+  } catch(e){ toast('Save failed','err'); }
+};
+
+function renderProjects(){
+  const g=document.getElementById('proj-grid'),hp=document.getElementById('h-proj');
+  if(!D.projects.length){
+    g.innerHTML=`<div class="proj-add" onclick="openProjModal()"><span style="font-size:24px;">+</span><span>Add your first project</span></div>`;
+    hp.innerHTML=`<div style="padding:8px 0;color:var(--text3);font-size:13px;">No projects yet</div>`;
+    return;
+  }
+  g.innerHTML=D.projects.map(p=>`
+    <div class="proj-card">
+      <div class="proj-thumb">${p.emoji}</div>
+      <div class="proj-body">
+        <div class="proj-cat">${p.cat}</div>
+        <div class="proj-title">${p.title}</div>
+        <div class="proj-desc">${p.desc}</div>
+      </div>
+    </div>`).join('')+`<div class="proj-add" onclick="openProjModal()"><span style="font-size:20px;">+</span></div>`;
+  hp.innerHTML=D.projects.slice(0,5).map(p=>`
+    <div class="hproj-card" onclick="showPage('projects')">
+      <div class="hproj-thumb">${p.emoji}</div>
+      <div class="hproj-body"><div class="hproj-cat">${p.cat}</div><div class="hproj-title">${p.title}</div></div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════
+// ESSAYS
+// ══════════════════════════════
+window.openEssayModal = ()=>openModal('essay-modal');
+window.saveEssay = async function(){
+  const t=document.getElementById('es-t').value;
+  if(!t)return alert('Please enter a title.');
+  const now=new Date();
+  const item={
+    title:t, cat:document.getElementById('es-cat').value,
+    date:`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}`,
+    body:document.getElementById('es-b').value,
+    createdAt:serverTimestamp()
+  };
+  closeModal('essay-modal');
+  ['es-t','es-b'].forEach(id=>document.getElementById(id).value='');
+  try {
+    const ref=await addDoc(collection(db,'essays'),item);
+    D.essays.unshift({...item,id:ref.id});
+    renderEssays();
+    toast('Essay added ✓');
+  } catch(e){ toast('Save failed','err'); }
+};
+
+function renderEssays(){
+  const el=document.getElementById('essays-list'),hel=document.getElementById('h-essays');
+  if(!D.essays.length){
+    el.innerHTML=`<div class="empty"><div class="empty-ico">◻</div><p>No essays yet.</p></div>`;
+    hel.innerHTML=`<div class="empty" style="padding:16px 0;"><p>No essays yet</p></div>`;
+    return;
+  }
+  el.innerHTML=D.essays.map((e,i)=>`
+    <div class="essay-item" onclick="openReader('essays',${i})">
+      <div class="essay-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="essay-cnt">
+        <div class="essay-meta">${e.date} · ${e.cat}</div>
+        <div class="essay-title">${e.title}</div>
+        <div class="essay-excerpt">${e.body.substring(0,100)}</div>
+      </div>
+      <div class="essay-arr">›</div>
+    </div>`).join('');
+  hel.innerHTML=D.essays.slice(0,3).map(e=>`
+    <div class="h-essay-item" onclick="showPage('essays')">
+      <div class="h-dot"></div>
+      <div class="h-essay-t">${e.title}</div>
+      <div class="h-essay-d">${e.date}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════
+// VIDEOS
+// ══════════════════════════════
+window.openVideoModal = ()=>openModal('vid-modal');
+function ytId(u){const m=u.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:null;}
+window.saveVideo = async function(){
+  const url=document.getElementById('v-url').value, t=document.getElementById('v-t').value;
+  if(!url||!t)return alert('Please fill in URL and title.');
+  const item={url,title:t,desc:document.getElementById('v-d').value,ytId:ytId(url),createdAt:serverTimestamp()};
+  closeModal('vid-modal');
+  ['v-url','v-t','v-d'].forEach(id=>document.getElementById(id).value='');
+  try {
+    const ref=await addDoc(collection(db,'videos'),item);
+    D.videos.unshift({...item,id:ref.id});
+    renderVideos();
+    toast('Video added ✓');
+  } catch(e){ toast('Save failed','err'); }
+};
+
+function renderVideos(){
+  const el=document.getElementById('vid-list'),hel=document.getElementById('h-videos');
+  if(!D.videos.length){
+    el.innerHTML=`<div class="vid-add-btn" onclick="openVideoModal()">▷ &nbsp; Paste a YouTube link to get started</div>`;
+    hel.innerHTML=`<div class="empty" style="padding:16px 0;"><p>No videos yet</p></div>`;
+    return;
+  }
+  el.innerHTML=D.videos.map(v=>`
+    <div class="vid-card" onclick="window.open('${v.url}','_blank')">
+      <div class="vid-thumb">
+        ${v.ytId?`<img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" alt="">`:''}
+        <div class="vid-play-ov"><div class="vid-play-btn">▷</div></div>
+      </div>
+      <div class="vid-info">
+        <div class="vid-title">${v.title}</div>
+        ${v.desc?`<div class="vid-desc">${v.desc}</div>`:''}
+      </div>
+    </div>`).join('')+`<div class="vid-add-btn" onclick="openVideoModal()">+ Add another video</div>`;
+  hel.innerHTML=D.videos.slice(0,3).map(v=>`
+    <div class="h-vid-item" onclick="window.open('${v.url}','_blank')">
+      <div class="h-vid-thumb">
+        ${v.ytId?`<img src="https://img.youtube.com/vi/${v.ytId}/mqdefault.jpg" alt="">`:'<span style="font-size:14px;display:flex;align-items:center;justify-content:center;height:100%">▷</span>'}
+        <div class="h-vid-play">▷</div>
+      </div>
+      <div class="h-vid-title">${v.title}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════
+// BLOG / JOURNAL
+// ══════════════════════════════
+let bFilter='all';
+window.openWriteModal = ()=>openModal('write-modal');
+window.filterBlog = function(cat,el){
+  bFilter=cat;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderBlog();
+};
+window.saveBlog = async function(){
+  const t=document.getElementById('b-t').value;
+  if(!t)return alert('Please enter a title.');
+  const now=new Date();
+  const item={
+    title:t, cat:document.getElementById('b-cat').value,
+    date:`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`,
+    body:document.getElementById('b-b').value,
+    createdAt:serverTimestamp()
+  };
+  closeModal('write-modal');
+  ['b-t','b-b'].forEach(id=>document.getElementById(id).value='');
+  try {
+    const ref=await addDoc(collection(db,'posts'),item);
+    D.posts.unshift({...item,id:ref.id});
+    renderBlog();
+    toast('Entry published ✓');
+  } catch(e){ toast('Save failed','err'); }
+};
+
+function renderBlog(){
+  const filtered=bFilter==='all'?D.posts:D.posts.filter(p=>p.cat===bFilter);
+  const el=document.getElementById('blog-list'),hel=document.getElementById('h-blog');
+  el.innerHTML=filtered.length
+    ? filtered.map((p,i)=>`
+        <div class="blog-card" onclick="openReader('blog',${D.posts.indexOf(p)})">
+          <div class="blog-meta">${p.date} · ${CE[p.cat]||''} ${CL[p.cat]||p.cat}</div>
+          <div class="blog-title">${p.title}</div>
+          <div class="blog-preview">${p.body.substring(0,100)}</div>
+        </div>`).join('')
+    : `<div class="empty"><div class="empty-ico">✎</div><p>No entries yet.</p></div>`;
+  hel.innerHTML=D.posts.length
+    ? D.posts.slice(0,3).map(p=>`
+        <div class="h-blog-item" onclick="showPage('blog')">
+          <div class="h-blog-d">${p.date}</div>
+          <div class="h-blog-t">${p.title}</div>
+          <div class="h-blog-p">${p.body.substring(0,70)}</div>
+        </div>`).join('')
+    : `<div class="empty" style="padding:16px 0;"><p>No entries yet</p></div>`;
+}
+
+// ══════════════════════════════
+// READER
+// ══════════════════════════════
+window.openReader = function(type,i){
+  if(type==='essays'){
+    const e=D.essays[i];
+    document.getElementById('essays-lv').classList.add('hidden');
+    document.getElementById('essay-reader').classList.add('open');
+    document.getElementById('essay-rbody').innerHTML=`
+      <div class="reader-title">${e.title}</div>
+      <div class="reader-meta"><span>${e.date}</span><span>${e.cat}</span></div>
+      <div class="reader-div"></div>
+      <div class="reader-body">${e.body.replace(/\n/g,'<br>')}</div>`;
+  } else {
+    const p=D.posts[i];
+    document.getElementById('blog-lv').classList.add('hidden');
+    document.getElementById('blog-reader').classList.add('open');
+    document.getElementById('blog-rbody').innerHTML=`
+      <div class="reader-title">${p.title}</div>
+      <div class="reader-meta"><span>${p.date}</span><span>${CE[p.cat]} ${CL[p.cat]}</span></div>
+      <div class="reader-div"></div>
+      <div class="reader-body">${p.body.replace(/\n/g,'<br>')}</div>`;
+  }
+  window.scrollTo(0,0);
+};
+window.closeReader = function(type){
+  if(type==='essays'){
+    document.getElementById('essays-lv').classList.remove('hidden');
+    document.getElementById('essay-reader').classList.remove('open');
+  } else {
+    document.getElementById('blog-lv').classList.remove('hidden');
+    document.getElementById('blog-reader').classList.remove('open');
+  }
+};
+
+// ══════════════════════════════
+// TOOLBAR
+// ══════════════════════════════
+window.ins = function(id,b,a){
+  const el=document.getElementById(id),s=el.selectionStart,e=el.selectionEnd,sel=el.value.substring(s,e);
+  el.value=el.value.substring(0,s)+b+sel+a+el.value.substring(e);
+  el.focus();el.selectionStart=s+b.length;el.selectionEnd=e+b.length;
+};
+
+// ══════════════════════════════
+// INIT — load all data from Firestore
+// ══════════════════════════════
+async function initApp(){
+  showLoading('Loading your portfolio...');
+  try {
+    // CV
+    const cvSnap = await getDoc(doc(db,'portfolio','cv'));
+    if(cvSnap.exists()) D.cv = {...D.cv, ...cvSnap.data()};
+
+    // Projects
+    const projSnap = await getDocs(query(collection(db,'projects'),orderBy('createdAt','desc')));
+    D.projects = projSnap.docs.map(d=>({...d.data(),id:d.id}));
+
+    // Essays
+    const essaySnap = await getDocs(query(collection(db,'essays'),orderBy('createdAt','desc')));
+    D.essays = essaySnap.docs.map(d=>({...d.data(),id:d.id}));
+
+    // Videos
+    const vidSnap = await getDocs(query(collection(db,'videos'),orderBy('createdAt','desc')));
+    D.videos = vidSnap.docs.map(d=>({...d.data(),id:d.id}));
+
+    // Posts
+    const postSnap = await getDocs(query(collection(db,'posts'),orderBy('createdAt','desc')));
+    D.posts = postSnap.docs.map(d=>({...d.data(),id:d.id}));
+
+  } catch(e){
+    console.error('Firebase load error:',e);
+    toast('Could not connect to database','err');
+  }
+
+  renderCV();
+  renderProjects();
+  renderEssays();
+  renderVideos();
+  renderBlog();
+  hideLoading();
+}
+
+initApp();
+</script>
+</body>
+</html>
